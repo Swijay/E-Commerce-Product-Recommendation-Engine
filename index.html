@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Product Recommendation Engine</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="background-blur blur-one"></div>
+    <div class="background-blur blur-two"></div>
+
+    <header class="hero-section">
+        <nav class="navbar">
+            <div class="logo">RecommendX</div>
+            <div class="nav-links">
+                <a href="#dashboard">Dashboard</a>
+                <a href="#products">Products</a>
+                <a href="#algorithm">DSA Logic</a>
+            </div>
+        </nav>
+
+        <div class="hero-content">
+            <span class="tag">DSA Based Project</span>
+            <h1>E-Commerce Product Recommendation Engine</h1>
+            <p>
+                A modern web-based recommendation system using HashMap, Sorting,
+                Priority Queue, Similarity Scoring, and User Interaction Analysis.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#dashboard" class="primary-btn">Try Recommendation</a>
+                <a href="#algorithm" class="secondary-btn">View Algorithm</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="stats-section">
+            <div class="stat-card">
+                <h2 id="totalProducts">0</h2>
+                <p>Products</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="totalUsers">0</h2>
+                <p>Users</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>4</h2>
+                <p>DSA Concepts</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>Top N</h2>
+                <p>Recommendations</p>
+            </div>
+        </section>
+
+        <section id="dashboard" class="dashboard-section">
+            <div class="section-heading">
+                <span>Recommendation Dashboard</span>
+                <h2>Generate Personalized Product Recommendations</h2>
+                <p>Select a user and generate recommendations based on search history, cart items, purchase history, and ratings.</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="control-panel glass-card">
+                    <h3>User Control Panel</h3>
+
+                    <label>Select User</label>
+                    <select id="userSelect"></select>
+
+                    <label>Select Top N Recommendations</label>
+                    <select id="topNSelect">
+                        <option value="3">Top 3</option>
+                        <option value="5" selected>Top 5</option>
+                        <option value="7">Top 7</option>
+                    </select>
+
+                    <button onclick="generateRecommendations()" class="full-btn">
+                        Generate Recommendations
+                    </button>
+
+                    <button onclick="compareBeforeAfter()" class="outline-btn">
+                        Compare Before / After Activity
+                    </button>
+
+                    <div id="userSummary" class="user-summary"></div>
+                </div>
+
+                <div class="recommendation-panel glass-card">
+                    <div class="panel-title">
+                        <h3>Recommended Products</h3>
+                        <button onclick="downloadReport()" class="small-btn">Download Report</button>
+                    </div>
+
+                    <div id="recommendationOutput" class="product-grid">
+                        <p class="empty-message">Select a user and click generate recommendations.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tools-section">
+            <div class="tool-card glass-card">
+                <h3>Find Similar Products</h3>
+                <p>Uses category, tags, rating, and price similarity.</p>
+
+                <select id="productSelect"></select>
+
+                <button onclick="findSimilarProducts()" class="full-btn">Find Similar Products</button>
+
+                <div id="similarOutput" class="mini-output"></div>
+            </div>
+
+            <div class="tool-card glass-card">
+                <h3>Category Wise Recommendation</h3>
+                <p>Shows top-rated products from selected category.</p>
+
+                <select id="categorySelect"></select>
+
+                <button onclick="showCategoryProducts()" class="full-btn">Show Category Products</button>
+
+                <div id="categoryOutput" class="mini-output"></div>
+            </div>
+        </section>
+
+        <section id="products" class="products-section">
+            <div class="section-heading">
+                <span>Product Dataset</span>
+                <h2>Available E-Commerce Products</h2>
+                <p>This is the sample product dataset used by the recommendation engine.</p>
+            </div>
+
+            <div id="allProducts" class="product-grid"></div>
+        </section>
+
+        <section id="algorithm" class="algorithm-section">
+            <div class="section-heading">
+                <span>DSA Algorithm</span>
+                <h2>How Recommendation Logic Works</h2>
+            </div>
+
+            <div class="algorithm-grid">
+                <div class="algo-card">
+                    <h3>1. HashMap Storage</h3>
+                    <p>Products and users are stored using JavaScript objects/maps for fast lookup by ID.</p>
+                </div>
+
+                <div class="algo-card">
+                    <h3>2. Similarity Scoring</h3>
+                    <p>Products are compared using category match, common tags, price range, and rating difference.</p>
+                </div>
+
+                <div class="algo-card">
+                    <h3>3. Ranking</h3>
+                    <p>Each candidate product receives a score based on search history, cart items, purchase category, and rating.</p>
+                </div>
+
+                <div class="algo-card">
+                    <h3>4. Top N Selection</h3>
+                    <p>The final recommendation list is sorted by score and only the top N products are shown.</p>
+                </div>
+            </div>
+
+            <div class="flow-box">
+                <h3>Algorithm Flow</h3>
+                <pre>
+User Data → Search History → Cart Items → Purchase History
+        ↓
+Candidate Product Generation
+        ↓
+Similarity Score Calculation
+        ↓
+Ranking and Sorting
+        ↓
+Filter Purchased Products
+        ↓
+Top N Recommended Products
+                </pre>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Made by Swijay Singh | DSA Project | E-Commerce Recommendation Engine</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/recommender.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
